@@ -103,6 +103,48 @@ st.markdown(
         border: 1px dashed rgba(19, 64, 116, 0.35);
     }
 
+    /* Kartu Anggota Kelompok di Sidebar */
+    .team-card {
+        background-color: #FFFFFF;
+        border: 1px solid rgba(19, 64, 116, 0.18);
+        border-left: 4px solid #C69214;
+        border-radius: 8px;
+        padding: 0.65rem 0.8rem;
+        margin-top: 0.25rem;
+        box-shadow: 0 1px 4px rgba(11, 37, 69, 0.04);
+    }
+    .team-card-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #134074 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 0.4rem;
+        padding-bottom: 0.25rem;
+        border-bottom: 1px solid rgba(19, 64, 116, 0.12);
+    }
+    .team-member {
+        padding: 0.26rem 0;
+        border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
+    }
+    .team-member:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .member-name {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #0B2545 !important;
+        line-height: 1.25;
+    }
+    .member-nim {
+        display: block;
+        font-size: 0.76rem;
+        color: #475569 !important;
+        font-family: monospace;
+    }
+
     /* Banner Utama Nuansa Perbankan */
     .hero-box {
         padding: 0.8rem 1.2rem;
@@ -347,6 +389,28 @@ with st.sidebar:
         st.success("3 Model ML aktif")
     else:
         st.info("Model siap dilatih otomatis")
+
+    st.divider()
+    st.markdown(
+        """
+        <div class="team-card">
+            <div class="team-card-title">Anggota Kelompok</div>
+            <div class="team-member">
+                <span class="member-name">Sestariana</span>
+                <span class="member-nim">241011402450</span>
+            </div>
+            <div class="team-member">
+                <span class="member-name">Vina Anjani</span>
+                <span class="member-nim">241011400594</span>
+            </div>
+            <div class="team-member">
+                <span class="member-name">Wahyudi Ramadhan</span>
+                <span class="member-nim">241011402296</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 # --- HEADER ---
 st.markdown(
