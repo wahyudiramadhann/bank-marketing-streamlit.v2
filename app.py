@@ -36,25 +36,47 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-PRIMARY_COLOR = "#0F766E"
-SECONDARY_COLOR = "#1D4ED8"
+# Palet Warna Perbankan dengan Background Putih Bersih
+NAVY_DARK = "#0B2545"
+PRIMARY_COLOR = "#134074"
+SECONDARY_COLOR = "#1D63B8"
+ACCENT_GOLD = "#C69214"
 MUTED_COLOR = "#94A3B8"
-ACCENT_COLOR = "#D97706"
-COLOR_SEQUENCE = ["#0F766E", "#1D4ED8", "#D97706", "#7C3AED", "#E11D48", "#475569"]
+
+COLOR_SEQUENCE = [
+    "#0B2545",  # Deep Navy
+    "#1D63B8",  # Corporate Blue
+    "#C69214",  # Prestige Gold
+    "#0D7A5F",  # Wealth Emerald
+    "#4A6FA5",  # Steel Blue
+    "#7B8FA1",  # Cool Slate
+]
+
 TARGET_COLOR_MAP = {
-    "yes": "#0F766E",
+    "yes": "#134074",
     "no": "#94A3B8",
-    "Yes": "#0F766E",
+    "Yes": "#134074",
     "No": "#94A3B8",
-    "Berpotensi (Yes)": "#0F766E",
+    "Berpotensi (Yes)": "#134074",
     "Belum berpotensi (No)": "#94A3B8",
+    "Tinggi (>70%)": "#0B2545",
+    "Sedang (40%–70%)": "#C69214",
+    "Rendah (<40%)": "#94A3B8",
 }
+
+BANKING_DIVERGING_SCALE = ["#C69214", "#F8FAFC", "#0B2545"]
+BANKING_SEQUENTIAL_SCALE = ["#EEF4FA", "#4A6FA5", "#134074", "#0B2545"]
 
 st.markdown(
     """
     <style>
+    /* Paksa latar belakang utama putih bersih */
+    html, body, [data-testid="stAppViewContainer"], .stApp {
+        background-color: #FFFFFF !important;
+        color: #0B2545 !important;
+    }
     header[data-testid="stHeader"] {
-        background: transparent;
+        background-color: #FFFFFF !important;
     }
     .stDeployButton, #MainMenu {
         visibility: hidden;
@@ -67,64 +89,109 @@ st.markdown(
         max-width: 1400px;
     }
 
-    /* Banner judul ringkas & utuh */
+    /* Sidebar putih kebiruan lembut */
+    section[data-testid="stSidebar"] {
+        background-color: #F4F7FB !important;
+        border-right: 1px solid rgba(19, 64, 116, 0.14);
+    }
+    section[data-testid="stSidebar"] * {
+        color: #0B2545;
+    }
+    section[data-testid="stSidebar"] div[data-testid="stFileUploaderDropzone"] {
+        background-color: #FFFFFF;
+        padding: 0.5rem 0.6rem;
+        border: 1px dashed rgba(19, 64, 116, 0.35);
+    }
+
+    /* Banner Utama Nuansa Perbankan */
     .hero-box {
-        padding: 0.65rem 1.1rem;
+        padding: 0.8rem 1.2rem;
         border-radius: 10px;
-        border: 1px solid rgba(148, 163, 184, 0.28);
-        background: linear-gradient(135deg, rgba(15, 118, 110, 0.10), rgba(29, 78, 216, 0.06));
-        margin-bottom: 0.45rem;
+        background: linear-gradient(135deg, #0B2545 0%, #134074 62%, #1D63B8 100%);
+        border-bottom: 3px solid #C69214;
+        box-shadow: 0 3px 10px rgba(11, 37, 69, 0.12);
+        margin-bottom: 0.5rem;
+        color: #FFFFFF !important;
     }
     .hero-title {
         font-size: 1.25rem;
         font-weight: 700;
         margin: 0;
         line-height: 1.25;
+        color: #FFFFFF !important;
     }
     .hero-subtitle {
         font-size: 0.82rem;
-        opacity: 0.82;
-        margin: 0.15rem 0 0 0;
+        color: rgba(255, 255, 255, 0.88) !important;
+        margin: 0.2rem 0 0 0;
+    }
+
+    /* Kartu konten putih bersih */
+    div[data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF;
+        border-color: rgba(19, 64, 116, 0.16);
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(11, 37, 69, 0.04);
     }
 
     /* Header di dalam kartu */
     .card-title {
-        font-size: 0.96rem;
+        font-size: 0.95rem;
         font-weight: 700;
-        margin: 0 0 0.35rem 0;
+        color: #0B2545 !important;
+        margin: 0 0 0.4rem 0;
+        padding-bottom: 0.3rem;
+        border-bottom: 1px solid rgba(19, 64, 116, 0.14);
         line-height: 1.3;
     }
 
     /* Kartu KPI seragam */
     div[data-testid="stMetric"] {
-        background-color: rgba(148, 163, 184, 0.06);
-        border: 1px solid rgba(148, 163, 184, 0.24);
-        border-radius: 10px;
-        padding: 0.5rem 0.8rem;
+        background-color: #F8FAFD;
+        border: 1px solid rgba(19, 64, 116, 0.16);
+        border-left: 4px solid #134074;
+        border-radius: 8px;
+        padding: 0.5rem 0.85rem;
     }
     div[data-testid="stMetricLabel"] {
         font-size: 0.78rem;
-        font-weight: 500;
+        font-weight: 600;
+        color: #475569 !important;
     }
     div[data-testid="stMetricValue"] {
         font-size: 1.25rem;
         font-weight: 700;
+        color: #0B2545 !important;
     }
 
-    /* Tab navigasi rapi */
+    /* Tab navigasi portal perbankan */
     .stTabs [data-baseweb="tab-list"] {
         gap: 0.25rem;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-        margin-bottom: 0.4rem;
+        border-bottom: 1px solid rgba(19, 64, 116, 0.2);
+        margin-bottom: 0.45rem;
     }
     .stTabs [data-baseweb="tab"] {
-        padding: 0.35rem 0.8rem;
+        padding: 0.38rem 0.85rem;
         font-size: 0.85rem;
         font-weight: 600;
+        color: #475569;
+        border-radius: 6px 6px 0 0;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: #EEF4FA;
+        color: #134074 !important;
+        border-bottom: 2px solid #C69214 !important;
     }
 
-    section[data-testid="stSidebar"] div[data-testid="stFileUploaderDropzone"] {
-        padding: 0.5rem 0.6rem;
+    /* Tombol Primary Biru Perbankan */
+    button[kind="primary"], div[data-testid="stDownloadButton"] button[kind="primary"] {
+        background-color: #134074 !important;
+        border-color: #134074 !important;
+        color: #FFFFFF !important;
+    }
+    button[kind="primary"]:hover, div[data-testid="stDownloadButton"] button[kind="primary"]:hover {
+        background-color: #0B2545 !important;
+        border-color: #C69214 !important;
     }
     </style>
     """,
@@ -134,22 +201,22 @@ st.markdown(
 
 def style_fig(fig, height=250, show_legend=True, legend_bottom=False):
     legend_cfg = (
-        dict(orientation="h", yanchor="top", y=-0.16, xanchor="center", x=0.5, font=dict(size=11))
+        dict(orientation="h", yanchor="top", y=-0.16, xanchor="center", x=0.5, font=dict(size=11, color=NAVY_DARK))
         if legend_bottom
-        else dict(orientation="v", yanchor="middle", y=0.5, xanchor="left", x=1.02, font=dict(size=11))
+        else dict(orientation="v", yanchor="middle", y=0.5, xanchor="left", x=1.02, font=dict(size=11, color=NAVY_DARK))
     )
     fig.update_layout(
         title=None,
         height=height,
         margin=dict(l=8, r=8, t=10, b=28 if legend_bottom else 10),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(size=11.5),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(size=11.5, color=NAVY_DARK),
         showlegend=show_legend,
         legend=legend_cfg,
     )
-    fig.update_xaxes(showgrid=True, gridcolor="rgba(148, 163, 184, 0.18)", zeroline=False)
-    fig.update_yaxes(showgrid=True, gridcolor="rgba(148, 163, 184, 0.18)", zeroline=False)
+    fig.update_xaxes(showgrid=True, gridcolor="#E2E8F0", zeroline=False, tickfont=dict(color=NAVY_DARK))
+    fig.update_yaxes(showgrid=True, gridcolor="#E2E8F0", zeroline=False, tickfont=dict(color=NAVY_DARK))
     return fig
 
 
@@ -169,7 +236,7 @@ def make_donut(df_in, names, values, height=250, color_map=None, max_slices=5):
         data_frame=work_df,
         names=names,
         values=values,
-        hole=0.55,
+        hole=0.56,
     )
     if color_map:
         kwargs["color"] = names
@@ -182,7 +249,7 @@ def make_donut(df_in, names, values, height=250, color_map=None, max_slices=5):
         textposition="inside",
         textinfo="percent",
         insidetextorientation="horizontal",
-        marker=dict(line=dict(color="rgba(255,255,255,0.65)", width=1.5)),
+        marker=dict(line=dict(color="#FFFFFF", width=2)),
     )
     fig.update_layout(uniformtext_minsize=10, uniformtext_mode="hide")
     return style_fig(fig, height=height, show_legend=True, legend_bottom=False)
@@ -262,7 +329,7 @@ def train_models(data):
 # --- SIDEBAR ---
 with st.sidebar:
     st.markdown("### 🏦 Bank Marketing")
-    st.caption("Analisis dataset deposito berjangka & klasifikasi nasabah.")
+    st.caption("Portal analitik deposito berjangka & klasifikasi nasabah.")
     uploaded = st.file_uploader("Unggah CSV alternatif", type=["csv"])
 
 df = load_data(uploaded) if uploaded is not None else load_data()
@@ -286,7 +353,7 @@ st.markdown(
     """
     <div class="hero-box">
         <p class="hero-title">🏦 Bank Marketing Analytics</p>
-        <p class="hero-subtitle">Eksplorasi data, evaluasi kualitas fitur, segmentasi nasabah, dan prediksi massal langganan deposito.</p>
+        <p class="hero-subtitle">Eksplorasi data nasabah, evaluasi kualitas fitur, segmentasi klaster, dan prediksi massal deposito berjangka.</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -329,7 +396,7 @@ with tab_ringkasan:
     with left:
         with st.container(border=True):
             h1, h2 = st.columns([2.5, 1], vertical_alignment="center")
-            h1.markdown('<p class="card-title">Preview Dataset</p>', unsafe_allow_html=True)
+            h1.markdown('<p class="card-title">Preview Dataset Nasabah</p>', unsafe_allow_html=True)
             n_preview = h2.selectbox("Baris", [10, 20, 50], index=1, label_visibility="collapsed")
             st.dataframe(df.head(n_preview), use_container_width=True, height=275)
 
@@ -417,7 +484,7 @@ with tab_eda:
                     df[numeric].corr(),
                     text_auto=".2f",
                     aspect="auto",
-                    color_continuous_scale="RdBu_r",
+                    color_continuous_scale=BANKING_DIVERGING_SCALE,
                     zmin=-1,
                     zmax=1,
                 )
@@ -479,7 +546,7 @@ with tab_kualitas:
                 fig_yj = px.histogram(
                     hist,
                     barmode="overlay",
-                    opacity=0.65,
+                    opacity=0.68,
                     color_discrete_sequence=[MUTED_COLOR, PRIMARY_COLOR],
                 )
                 st.plotly_chart(style_fig(fig_yj, height=215, legend_bottom=True), use_container_width=True)
@@ -549,7 +616,7 @@ with tab_kualitas:
                     y="Skor",
                     color="Metode",
                     barmode="group",
-                    color_discrete_sequence=[PRIMARY_COLOR, SECONDARY_COLOR, ACCENT_COLOR],
+                    color_discrete_sequence=[NAVY_DARK, SECONDARY_COLOR, ACCENT_GOLD],
                 )
                 st.plotly_chart(style_fig(fig_mi, height=280, legend_bottom=True), use_container_width=True)
 
@@ -560,7 +627,7 @@ with tab_kualitas:
                 fig_mc = px.imshow(
                     numeric_q.corr(),
                     text_auto=".2f",
-                    color_continuous_scale="RdBu_r",
+                    color_continuous_scale=BANKING_DIVERGING_SCALE,
                     zmin=-1,
                     zmax=1,
                 )
@@ -605,6 +672,10 @@ with tab_kualitas:
                         names="Kategori",
                         values="Jumlah",
                         height=205,
+                        color_map={
+                            f"Normal ({n_norm:,})": PRIMARY_COLOR,
+                            f"Outlier Valid ({n_out:,})": ACCENT_GOLD,
+                        },
                     )
                     st.plotly_chart(fig_dur, use_container_width=True)
                 st.caption(
@@ -674,7 +745,7 @@ with tab_pca:
                 x="PC1",
                 y="PC2",
                 color="Cluster",
-                opacity=0.68,
+                opacity=0.72,
                 color_discrete_sequence=COLOR_SEQUENCE,
             )
             fig_pca.update_traces(marker=dict(size=6))
@@ -714,10 +785,10 @@ with tab_model:
             with st.container(border=True):
                 st.markdown('<p class="card-title">Tabel Metrik Evaluasi</p>', unsafe_allow_html=True)
                 st.dataframe(
-                    comp.style.format("{:.4f}").highlight_max(axis=0, color="rgba(15, 118, 110, 0.25)"),
+                    comp.style.format("{:.4f}").highlight_max(axis=0, color="#DCE7F5"),
                     use_container_width=True,
                 )
-                st.caption("Nilai tertinggi pada setiap metrik ditandai hijau.")
+                st.caption("Nilai tertinggi pada setiap metrik ditandai biru korporat.")
 
         with top_r:
             with st.container(border=True):
@@ -767,7 +838,7 @@ with tab_model:
                     text_auto=True,
                     x=["Prediksi No", "Prediksi Yes"],
                     y=["Aktual No", "Aktual Yes"],
-                    color_continuous_scale="Teal",
+                    color_continuous_scale=BANKING_SEQUENTIAL_SCALE,
                 )
                 st.plotly_chart(style_fig(fig_cm, height=240, show_legend=False), use_container_width=True)
 
@@ -784,6 +855,12 @@ with tab_model:
                     names="Kategori",
                     values="Jumlah",
                     height=240,
+                    color_map={
+                        "True Negative (TN)": "#0B2545",
+                        "True Positive (TP)": "#1D63B8",
+                        "False Positive (FP)": "#C69214",
+                        "False Negative (FN)": "#94A3B8",
+                    },
                 )
                 st.plotly_chart(fig_cm_donut, use_container_width=True)
 
@@ -807,7 +884,7 @@ with tab_model:
                     y0=0,
                     x1=1,
                     y1=1,
-                    line=dict(dash="dash", color=MUTED_COLOR),
+                    line=dict(dash="dash", color=ACCENT_GOLD),
                 )
                 fig_roc.update_layout(
                     xaxis_title="False Positive Rate",
@@ -940,6 +1017,7 @@ with tab_prediksi:
                             names="Tingkat Potensi",
                             values="Jumlah",
                             height=240,
+                            color_map=TARGET_COLOR_MAP,
                         )
                         st.plotly_chart(fig_seg, use_container_width=True)
 
